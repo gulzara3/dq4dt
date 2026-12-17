@@ -18,17 +18,27 @@ Seen before this plan was written:
 Not seen before this plan was written:
 
 - Any result on FD002 or FD003. No model has been trained on either subset.
+- Any result on N-CMAPSS. The dataset has not been downloaded or opened.
 - Any result on the fine severity grid, on sensor-level injection, on the additional
   uncertainty methods, on the monitor validation or on the budget validation.
 
 The FD001 to FD004 comparison in the submitted paper was a held-out-dataset confirmation. It was
 not pre-registered, because no dated record existed before the FD004 runs. Only the tests on
-FD002 and FD003 defined below are pre-registered.
+FD002, FD003 and N-CMAPSS DS02 defined below are pre-registered.
 
 ## 2. Fixed settings
 
 - Subsets: FD001, FD002, FD003, FD004. Preprocessing as in the repository, with operating
   settings scaled by training bounds.
+- External dataset: N-CMAPSS sub-dataset DS02 (Arias Chao et al., 2021), which records
+  run-to-failure trajectories under real flight profiles. Development units 2, 5, 10, 16, 18
+  and 20; test units 11, 14 and 15. Inputs are the 4 scenario descriptors and the 14 measured
+  sensors. Signals are averaged from 1 Hz to 0.1 Hz and standardised with statistics of the
+  training units only. Windows hold 50 samples and stay inside one flight cycle. The target is
+  the remaining number of flight cycles. One development unit, chosen by the fixed seed, is
+  held out for validation. All non-overlapping windows of the test units are evaluated, and the
+  bootstrap resamples whole flight cycles, because windows of one cycle are not independent.
+  With three test units, variability between units is not captured and is stated as a limit.
 - Architectures: LSTM, transformer, monotonicity-regularised TCN. Hyperparameters unchanged.
 - Seeds: 0 to 7 for every subset and architecture.
 - Severity grid: 21 equally spaced levels of the physical parameter from zero to the maximum of
@@ -42,7 +52,11 @@ FD002 and FD003 defined below are pre-registered.
   percentile intervals unless stated.
 - Tests are two-sided unless a direction is fixed in this file.
 
-## 3. Pre-registered predictions for FD002 and FD003
+## 3. Pre-registered predictions for FD002, FD003 and N-CMAPSS DS02
+
+Every prediction below is tested on FD002 and FD003, and separately on N-CMAPSS DS02. The two
+sets are reported side by side and are not pooled. N-CMAPSS is the harder test, since the
+operating conditions, the window length and the target unit all differ from the discovery data.
 
 ### P1. Architecture contrasts (six directional predictions)
 
@@ -61,6 +75,7 @@ contrasts (8 dimensions by 3 architecture pairs). All 24 will be reported for ev
 Primary test: one-sided sign test over the 12 predictions on FD002 and FD003 together. The
 direction is fixed here, so a one-sided test is appropriate. The two-sided p-value is also
 reported. Secondary: for each contrast, the 95% bootstrap interval of the elasticity difference.
+The six predictions are tested again on N-CMAPSS DS02 with their own sign test.
 
 ### P2. Orderings
 
@@ -95,6 +110,8 @@ excludes zero. Otherwise the result is inconclusive.
 
 Prediction: the missing-not-at-random dimension shows a collapse point on FD002 and FD003, and
 its location is equivalent to that on FD001. No prediction is made for the other dimensions.
+For N-CMAPSS DS02 the existence of a collapse point under missing not at random is predicted.
+Equivalence of its location with FD001 is reported but not predicted.
 
 ### P4. Interactions
 
@@ -104,7 +121,7 @@ within the family, on the RMSE scale. The same gaps are reported on the MSE scal
 pairs were chosen on mechanistic grounds before the original runs. A screen of all 28 pairs is
 reported as exploratory, with Benjamini-Hochberg q-values.
 
-No directional prediction is registered for FD002 and FD003.
+No directional prediction is registered for FD002, FD003 or N-CMAPSS DS02.
 
 ### P5. Interval reliability
 
@@ -128,6 +145,10 @@ presented as illustrative and removed from the abstract and the list of contribu
 A budget surface is described as validated only if, at a target inflation of 1.3, no more than
 10% of the held-out combinations it declares admissible violate the target. Otherwise it is
 presented as illustrative.
+
+The monitor and the budgets are studied on the C-MAPSS subsets only. Their cross-sensor
+estimators rely on regime-wise standardisation, which N-CMAPSS does not have. This restriction
+is stated in the paper.
 
 ## 5. Reporting commitments
 
