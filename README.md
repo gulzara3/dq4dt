@@ -44,7 +44,7 @@ scripts/          command-line entry points
 notebooks/        the original Colab notebook used for the paper
 results/          all result CSVs and LaTeX/HTML/CSV tables from the paper run
 figures/          all figures from the paper (PDF and PNG)
-docs/             methodology, reproduction guide, results summary
+docs/             methodology, reproduction guide, results summary, revision analysis plan
 tests/            unit tests (CPU only, no data needed)
 ```
 
