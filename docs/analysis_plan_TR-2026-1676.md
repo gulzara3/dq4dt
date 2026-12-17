@@ -157,3 +157,27 @@ is stated in the paper.
 - Sensor-level and feature-level injection are both reported. No direction is predicted.
 - Elasticity is reported for each component of the fidelity vector.
 - The code that produces every number is `notebooks/DQ4DT_revision_experiments.ipynb`.
+
+## 6. Amendments
+
+### Amendment 1, 17 December 2026
+
+Made after the first complete run on FD001 to FD004 and before N-CMAPSS was opened. No
+prediction, estimator or decision rule in Sections 3 and 4 is changed. The results of that first
+run on FD002 and FD003 have now been seen. N-CMAPSS DS02 has still not been opened.
+
+1. Timeliness under sensor-level injection. The first implementation delayed the standardised
+   values and mapped them back to engineering units with the regime of the current cycle. A late
+   record is late in engineering units, so the delay is now applied after the inverse map. With
+   sensors late and operating settings current, a stale reading can meet the statistics of
+   another regime. With the whole record late, the result equals feature-level injection, which
+   the notebook checks. Only the two sensor-level sweeps on FD002 and FD004 are recomputed.
+   Feature-level results, on which every prediction is tested, are unaffected.
+2. Models selected during the MSE warm-up. Early stopping tracks validation RMSE. Six of the 96
+   surrogates (five transformers on FD002, one on FD004) reached their best validation RMSE
+   inside the five warm-up epochs, before the likelihood loss was switched on, so their variance
+   head was never trained. They are kept in every analysis as trained. They are now flagged in
+   the training record, and the interval-reliability analysis is repeated without them as a
+   sensitivity check. Prediction P5 is judged on the full set, as registered.
+3. A formatting error in the last cell, which stopped the run after all tables were written,
+   is corrected. It changes no number.
