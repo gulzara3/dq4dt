@@ -1,0 +1,151 @@
+% Mean over dimensions and architectures: clean versus maximum severity
+\begin{tabular}{llllrrrr}
+\toprule
+subset & predictor & calibration & severity & cov90 & ece & width\_rel & rmse \\
+\midrule
+FD001 & ensemble & conformal & clean & 0.870 & 0.033 & 1.000 & 14.905 \\
+FD001 & ensemble & conformal & maximum & 0.628 & 0.204 & 0.952 & 26.884 \\
+FD001 & ensemble & quantile-recal & clean & 0.877 & 0.033 & 1.000 & 14.905 \\
+FD001 & ensemble & quantile-recal & maximum & 0.622 & 0.205 & 0.952 & 26.884 \\
+FD001 & ensemble & raw & clean & 0.833 & 0.061 & 1.000 & 14.905 \\
+FD001 & ensemble & raw & maximum & 0.556 & 0.222 & 0.952 & 26.884 \\
+FD001 & ensemble & sigma-scale & clean & 0.860 & 0.053 & 1.000 & 14.905 \\
+FD001 & ensemble & sigma-scale & maximum & 0.631 & 0.206 & 0.952 & 26.884 \\
+FD001 & mc-dropout & conformal & clean & 0.877 & 0.038 & 1.000 & 16.213 \\
+FD001 & mc-dropout & conformal & maximum & 0.543 & 0.228 & 0.802 & 28.823 \\
+FD001 & mc-dropout & quantile-recal & clean & 0.871 & 0.038 & 1.000 & 16.213 \\
+FD001 & mc-dropout & quantile-recal & maximum & 0.544 & 0.228 & 0.802 & 28.823 \\
+FD001 & mc-dropout & raw & clean & 0.770 & 0.061 & 1.000 & 16.213 \\
+FD001 & mc-dropout & raw & maximum & 0.461 & 0.245 & 0.806 & 28.823 \\
+FD001 & mc-dropout & sigma-scale & clean & 0.885 & 0.047 & 1.000 & 16.213 \\
+FD001 & mc-dropout & sigma-scale & maximum & 0.551 & 0.225 & 0.801 & 28.823 \\
+FD001 & single & conformal & clean & 0.865 & 0.038 & 1.000 & 15.975 \\
+FD001 & single & conformal & maximum & 0.561 & 0.209 & 0.768 & 28.104 \\
+FD001 & single & quantile-recal & clean & 0.864 & 0.038 & 1.000 & 15.975 \\
+FD001 & single & quantile-recal & maximum & 0.561 & 0.209 & 0.768 & 28.104 \\
+FD001 & single & raw & clean & 0.697 & 0.087 & 1.000 & 15.975 \\
+FD001 & single & raw & maximum & 0.417 & 0.240 & 0.776 & 28.104 \\
+FD001 & single & sigma-scale & clean & 0.870 & 0.064 & 1.000 & 15.975 \\
+FD001 & single & sigma-scale & maximum & 0.565 & 0.207 & 0.767 & 28.104 \\
+FD002 & ensemble & conformal & clean & 0.905 & 0.033 & 1.000 & 14.587 \\
+FD002 & ensemble & conformal & maximum & 0.607 & 0.204 & 0.993 & 28.969 \\
+FD002 & ensemble & quantile-recal & clean & 0.898 & 0.033 & 1.000 & 14.587 \\
+FD002 & ensemble & quantile-recal & maximum & 0.595 & 0.204 & 0.993 & 28.969 \\
+FD002 & ensemble & raw & clean & 0.856 & 0.042 & 1.000 & 14.587 \\
+FD002 & ensemble & raw & maximum & 0.551 & 0.211 & 0.993 & 28.969 \\
+FD002 & ensemble & sigma-scale & clean & 0.927 & 0.045 & 1.000 & 14.587 \\
+FD002 & ensemble & sigma-scale & maximum & 0.637 & 0.194 & 0.993 & 28.969 \\
+FD002 & mc-dropout & conformal & clean & 0.886 & 0.036 & 1.000 & 15.826 \\
+FD002 & mc-dropout & conformal & maximum & 0.550 & 0.221 & 0.873 & 31.203 \\
+FD002 & mc-dropout & quantile-recal & clean & 0.891 & 0.036 & 1.000 & 15.826 \\
+FD002 & mc-dropout & quantile-recal & maximum & 0.553 & 0.221 & 0.873 & 31.203 \\
+FD002 & mc-dropout & raw & clean & 0.642 & 0.106 & 1.000 & 15.826 \\
+FD002 & mc-dropout & raw & maximum & 0.382 & 0.254 & 0.882 & 31.203 \\
+FD002 & mc-dropout & sigma-scale & clean & 0.912 & 0.053 & 1.000 & 15.826 \\
+FD002 & mc-dropout & sigma-scale & maximum & 0.574 & 0.215 & 0.873 & 31.203 \\
+FD002 & single & conformal & clean & 0.892 & 0.037 & 1.000 & 15.644 \\
+FD002 & single & conformal & maximum & 0.590 & 0.202 & 0.925 & 30.250 \\
+FD002 & single & quantile-recal & clean & 0.895 & 0.037 & 1.000 & 15.644 \\
+FD002 & single & quantile-recal & maximum & 0.589 & 0.202 & 0.927 & 30.250 \\
+FD002 & single & raw & clean & 0.660 & 0.096 & 1.000 & 15.644 \\
+FD002 & single & raw & maximum & 0.399 & 0.238 & 0.882 & 30.250 \\
+FD002 & single & sigma-scale & clean & 0.920 & 0.057 & 1.000 & 15.644 \\
+FD002 & single & sigma-scale & maximum & 0.618 & 0.190 & 0.925 & 30.250 \\
+FD002 & single, variance head trained & conformal & clean & 0.888 & 0.038 & 1.000 & 15.658 \\
+FD002 & single, variance head trained & conformal & maximum & 0.555 & 0.212 & 0.880 & 30.298 \\
+FD002 & single, variance head trained & quantile-recal & clean & 0.893 & 0.039 & 1.000 & 15.658 \\
+FD002 & single, variance head trained & quantile-recal & maximum & 0.557 & 0.212 & 0.880 & 30.298 \\
+FD002 & single, variance head trained & raw & clean & 0.822 & 0.054 & 1.000 & 15.658 \\
+FD002 & single, variance head trained & raw & maximum & 0.498 & 0.222 & 0.881 & 30.298 \\
+FD002 & single, variance head trained & sigma-scale & clean & 0.917 & 0.050 & 1.000 & 15.658 \\
+FD002 & single, variance head trained & sigma-scale & maximum & 0.586 & 0.201 & 0.880 & 30.298 \\
+FD003 & ensemble & conformal & clean & 0.877 & 0.068 & 1.000 & 13.744 \\
+FD003 & ensemble & conformal & maximum & 0.593 & 0.216 & 1.058 & 28.422 \\
+FD003 & ensemble & quantile-recal & clean & 0.827 & 0.068 & 1.000 & 13.744 \\
+FD003 & ensemble & quantile-recal & maximum & 0.523 & 0.216 & 1.058 & 28.422 \\
+FD003 & ensemble & raw & clean & 0.800 & 0.064 & 1.000 & 13.744 \\
+FD003 & ensemble & raw & maximum & 0.527 & 0.222 & 1.058 & 28.422 \\
+FD003 & ensemble & sigma-scale & clean & 0.883 & 0.055 & 1.000 & 13.744 \\
+FD003 & ensemble & sigma-scale & maximum & 0.603 & 0.207 & 1.058 & 28.422 \\
+FD003 & mc-dropout & conformal & clean & 0.859 & 0.051 & 1.000 & 13.986 \\
+FD003 & mc-dropout & conformal & maximum & 0.503 & 0.222 & 0.851 & 29.556 \\
+FD003 & mc-dropout & quantile-recal & clean & 0.826 & 0.051 & 1.000 & 13.986 \\
+FD003 & mc-dropout & quantile-recal & maximum & 0.480 & 0.222 & 0.851 & 29.556 \\
+FD003 & mc-dropout & raw & clean & 0.783 & 0.058 & 1.000 & 13.986 \\
+FD003 & mc-dropout & raw & maximum & 0.434 & 0.236 & 0.850 & 29.556 \\
+FD003 & mc-dropout & sigma-scale & clean & 0.877 & 0.039 & 1.000 & 13.986 \\
+FD003 & mc-dropout & sigma-scale & maximum & 0.528 & 0.216 & 0.852 & 29.556 \\
+FD003 & single & conformal & clean & 0.880 & 0.062 & 1.000 & 14.445 \\
+FD003 & single & conformal & maximum & 0.535 & 0.216 & 0.842 & 29.387 \\
+FD003 & single & quantile-recal & clean & 0.828 & 0.062 & 1.000 & 14.445 \\
+FD003 & single & quantile-recal & maximum & 0.494 & 0.216 & 0.841 & 29.387 \\
+FD003 & single & raw & clean & 0.743 & 0.085 & 1.000 & 14.445 \\
+FD003 & single & raw & maximum & 0.414 & 0.238 & 0.842 & 29.387 \\
+FD003 & single & sigma-scale & clean & 0.894 & 0.055 & 1.000 & 14.445 \\
+FD003 & single & sigma-scale & maximum & 0.555 & 0.206 & 0.842 & 29.387 \\
+FD004 & ensemble & conformal & clean & 0.866 & 0.036 & 1.000 & 14.636 \\
+FD004 & ensemble & conformal & maximum & 0.628 & 0.184 & 1.027 & 28.418 \\
+FD004 & ensemble & quantile-recal & clean & 0.876 & 0.036 & 1.000 & 14.636 \\
+FD004 & ensemble & quantile-recal & maximum & 0.611 & 0.184 & 1.027 & 28.418 \\
+FD004 & ensemble & raw & clean & 0.879 & 0.043 & 1.000 & 14.636 \\
+FD004 & ensemble & raw & maximum & 0.645 & 0.171 & 1.027 & 28.418 \\
+FD004 & ensemble & sigma-scale & clean & 0.941 & 0.055 & 1.000 & 14.636 \\
+FD004 & ensemble & sigma-scale & maximum & 0.707 & 0.160 & 1.027 & 28.418 \\
+FD004 & mc-dropout & conformal & clean & 0.884 & 0.040 & 1.000 & 15.226 \\
+FD004 & mc-dropout & conformal & maximum & 0.584 & 0.196 & 0.939 & 30.044 \\
+FD004 & mc-dropout & quantile-recal & clean & 0.885 & 0.041 & 1.000 & 15.226 \\
+FD004 & mc-dropout & quantile-recal & maximum & 0.586 & 0.196 & 0.938 & 30.044 \\
+FD004 & mc-dropout & raw & clean & 0.841 & 0.049 & 1.000 & 15.226 \\
+FD004 & mc-dropout & raw & maximum & 0.551 & 0.195 & 0.943 & 30.044 \\
+FD004 & mc-dropout & sigma-scale & clean & 0.956 & 0.077 & 1.000 & 15.226 \\
+FD004 & mc-dropout & sigma-scale & maximum & 0.703 & 0.178 & 0.939 & 30.044 \\
+FD004 & single & conformal & clean & 0.880 & 0.043 & 1.000 & 15.308 \\
+FD004 & single & conformal & maximum & 0.604 & 0.186 & 0.942 & 29.456 \\
+FD004 & single & quantile-recal & clean & 0.881 & 0.043 & 1.000 & 15.308 \\
+FD004 & single & quantile-recal & maximum & 0.595 & 0.186 & 0.941 & 29.456 \\
+FD004 & single & raw & clean & 0.807 & 0.056 & 1.000 & 15.308 \\
+FD004 & single & raw & maximum & 0.537 & 0.190 & 0.948 & 29.456 \\
+FD004 & single & sigma-scale & clean & 0.943 & 0.075 & 1.000 & 15.308 \\
+FD004 & single & sigma-scale & maximum & 0.705 & 0.163 & 0.941 & 29.456 \\
+FD004 & single, variance head trained & conformal & clean & 0.881 & 0.042 & 1.000 & 15.311 \\
+FD004 & single, variance head trained & conformal & maximum & 0.604 & 0.187 & 0.949 & 29.445 \\
+FD004 & single, variance head trained & quantile-recal & clean & 0.882 & 0.042 & 1.000 & 15.311 \\
+FD004 & single, variance head trained & quantile-recal & maximum & 0.594 & 0.187 & 0.949 & 29.445 \\
+FD004 & single, variance head trained & raw & clean & 0.835 & 0.050 & 1.000 & 15.311 \\
+FD004 & single, variance head trained & raw & maximum & 0.558 & 0.186 & 0.949 & 29.445 \\
+FD004 & single, variance head trained & sigma-scale & clean & 0.945 & 0.075 & 1.000 & 15.311 \\
+FD004 & single, variance head trained & sigma-scale & maximum & 0.707 & 0.163 & 0.948 & 29.445 \\
+N-DS02 & ensemble & conformal & clean & 0.755 & 0.055 & 1.000 & 9.258 \\
+N-DS02 & ensemble & conformal & maximum & 0.611 & 0.147 & 1.172 & 16.470 \\
+N-DS02 & ensemble & quantile-recal & clean & 0.745 & 0.055 & 1.000 & 9.258 \\
+N-DS02 & ensemble & quantile-recal & maximum & 0.560 & 0.147 & 1.172 & 16.470 \\
+N-DS02 & ensemble & raw & clean & 0.736 & 0.189 & 1.000 & 9.258 \\
+N-DS02 & ensemble & raw & maximum & 0.592 & 0.146 & 1.172 & 16.470 \\
+N-DS02 & ensemble & sigma-scale & clean & 0.867 & 0.176 & 1.000 & 9.258 \\
+N-DS02 & ensemble & sigma-scale & maximum & 0.695 & 0.130 & 1.172 & 16.470 \\
+N-DS02 & mc-dropout & conformal & clean & 0.865 & 0.029 & 1.000 & 10.333 \\
+N-DS02 & mc-dropout & conformal & maximum & 0.605 & 0.122 & 0.902 & 18.582 \\
+N-DS02 & mc-dropout & quantile-recal & clean & 0.867 & 0.029 & 1.000 & 10.333 \\
+N-DS02 & mc-dropout & quantile-recal & maximum & 0.593 & 0.122 & 0.904 & 18.582 \\
+N-DS02 & mc-dropout & raw & clean & 0.535 & 0.203 & 1.000 & 10.333 \\
+N-DS02 & mc-dropout & raw & maximum & 0.299 & 0.223 & 0.977 & 18.582 \\
+N-DS02 & mc-dropout & sigma-scale & clean & 0.870 & 0.140 & 1.000 & 10.333 \\
+N-DS02 & mc-dropout & sigma-scale & maximum & 0.610 & 0.163 & 0.902 & 18.582 \\
+N-DS02 & single & conformal & clean & 0.871 & 0.033 & 1.000 & 9.215 \\
+N-DS02 & single & conformal & maximum & 0.599 & 0.141 & 0.871 & 17.516 \\
+N-DS02 & single & quantile-recal & clean & 0.854 & 0.033 & 1.000 & 9.215 \\
+N-DS02 & single & quantile-recal & maximum & 0.554 & 0.141 & 0.872 & 17.516 \\
+N-DS02 & single & raw & clean & 0.575 & 0.229 & 1.000 & 9.215 \\
+N-DS02 & single & raw & maximum & 0.341 & 0.213 & 0.922 & 17.516 \\
+N-DS02 & single & sigma-scale & clean & 0.878 & 0.169 & 1.000 & 9.215 \\
+N-DS02 & single & sigma-scale & maximum & 0.604 & 0.161 & 0.871 & 17.516 \\
+N-DS02 & single, variance head trained & conformal & clean & 0.875 & 0.034 & 1.000 & 6.220 \\
+N-DS02 & single, variance head trained & conformal & maximum & 0.549 & 0.163 & 0.923 & 16.638 \\
+N-DS02 & single, variance head trained & quantile-recal & clean & 0.849 & 0.034 & 1.000 & 6.220 \\
+N-DS02 & single, variance head trained & quantile-recal & maximum & 0.495 & 0.163 & 0.927 & 16.638 \\
+N-DS02 & single, variance head trained & raw & clean & 0.697 & 0.225 & 1.000 & 6.220 \\
+N-DS02 & single, variance head trained & raw & maximum & 0.421 & 0.206 & 0.934 & 16.638 \\
+N-DS02 & single, variance head trained & sigma-scale & clean & 0.880 & 0.187 & 1.000 & 6.220 \\
+N-DS02 & single, variance head trained & sigma-scale & maximum & 0.552 & 0.178 & 0.924 & 16.638 \\
+\bottomrule
+\end{tabular}

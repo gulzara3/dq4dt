@@ -1,0 +1,61 @@
+% Missingness elasticity for clean-trained, augmented and mask-aware surrogates
+\begin{tabular}{llllrrrr}
+\toprule
+subset & dim & training & model & rmse\_clean & eta\_rel & eta\_sd & rmse\_ratio\_at\_max \\
+\midrule
+FD001 & completeness\_MCAR & clean-trained & lstm & 15.321 & 0.270 & 0.067 & 1.144 \\
+FD001 & completeness\_MCAR & clean-trained & transformer & 18.297 & 0.143 & 0.188 & 1.080 \\
+FD001 & completeness\_MCAR & clean-trained & pinn & 14.567 & 0.389 & 0.076 & 1.203 \\
+FD001 & completeness\_MCAR & missingness-augmented & lstm & 12.851 & 0.386 & 0.046 & 1.052 \\
+FD001 & completeness\_MCAR & missingness-augmented & transformer & 13.842 & 0.293 & 0.085 & 0.902 \\
+FD001 & completeness\_MCAR & missingness-augmented & pinn & 13.218 & 0.386 & 0.044 & 1.124 \\
+FD001 & completeness\_MCAR & augmented + mask channels & lstm & 12.537 & 0.351 & 0.081 & 1.021 \\
+FD001 & completeness\_MCAR & augmented + mask channels & transformer & 14.175 & 0.225 & 0.025 & 0.894 \\
+FD001 & completeness\_MCAR & augmented + mask channels & pinn & 13.284 & 0.320 & 0.109 & 1.092 \\
+FD001 & completeness\_MAR & clean-trained & lstm & 15.321 & 0.313 & 0.068 & 1.179 \\
+FD001 & completeness\_MAR & clean-trained & transformer & 18.297 & 0.134 & 0.187 & 1.061 \\
+FD001 & completeness\_MAR & clean-trained & pinn & 14.567 & 0.408 & 0.101 & 1.238 \\
+FD001 & completeness\_MAR & missingness-augmented & lstm & 12.851 & 0.385 & 0.055 & 1.056 \\
+FD001 & completeness\_MAR & missingness-augmented & transformer & 13.842 & 0.296 & 0.074 & 0.923 \\
+FD001 & completeness\_MAR & missingness-augmented & pinn & 13.218 & 0.417 & 0.052 & 1.129 \\
+FD001 & completeness\_MAR & augmented + mask channels & lstm & 12.537 & 0.354 & 0.064 & 1.014 \\
+FD001 & completeness\_MAR & augmented + mask channels & transformer & 14.175 & 0.205 & 0.022 & 0.908 \\
+FD001 & completeness\_MAR & augmented + mask channels & pinn & 13.284 & 0.313 & 0.104 & 1.082 \\
+FD001 & completeness\_MNAR & clean-trained & lstm & 15.321 & 1.044 & 0.139 & 1.919 \\
+FD001 & completeness\_MNAR & clean-trained & transformer & 18.297 & 1.428 & 0.588 & 2.111 \\
+FD001 & completeness\_MNAR & clean-trained & pinn & 14.567 & 1.101 & 0.144 & 1.842 \\
+FD001 & completeness\_MNAR & missingness-augmented & lstm & 12.851 & 0.589 & 0.074 & 1.176 \\
+FD001 & completeness\_MNAR & missingness-augmented & transformer & 13.842 & 0.484 & 0.058 & 1.042 \\
+FD001 & completeness\_MNAR & missingness-augmented & pinn & 13.218 & 0.577 & 0.078 & 1.240 \\
+FD001 & completeness\_MNAR & augmented + mask channels & lstm & 12.537 & 0.391 & 0.083 & 1.043 \\
+FD001 & completeness\_MNAR & augmented + mask channels & transformer & 14.175 & 0.312 & 0.035 & 0.967 \\
+FD001 & completeness\_MNAR & augmented + mask channels & pinn & 13.284 & 0.408 & 0.113 & 1.144 \\
+FD004 & completeness\_MCAR & clean-trained & lstm & 14.665 & 0.478 & 0.052 & 1.228 \\
+FD004 & completeness\_MCAR & clean-trained & transformer & 16.450 & 0.339 & 0.043 & 1.173 \\
+FD004 & completeness\_MCAR & clean-trained & pinn & 15.377 & 0.408 & 0.055 & 1.173 \\
+FD004 & completeness\_MCAR & missingness-augmented & lstm & 14.309 & 0.339 & 0.033 & 1.142 \\
+FD004 & completeness\_MCAR & missingness-augmented & transformer & 15.296 & 0.277 & 0.024 & 1.067 \\
+FD004 & completeness\_MCAR & missingness-augmented & pinn & 15.059 & 0.252 & 0.059 & 1.077 \\
+FD004 & completeness\_MCAR & augmented + mask channels & lstm & 14.260 & 0.318 & 0.032 & 1.129 \\
+FD004 & completeness\_MCAR & augmented + mask channels & transformer & 15.254 & 0.264 & 0.015 & 1.059 \\
+FD004 & completeness\_MCAR & augmented + mask channels & pinn & 13.980 & 0.340 & 0.032 & 1.070 \\
+FD004 & completeness\_MAR & clean-trained & lstm & 14.665 & 0.523 & 0.050 & 1.258 \\
+FD004 & completeness\_MAR & clean-trained & transformer & 16.450 & 0.306 & 0.062 & 1.158 \\
+FD004 & completeness\_MAR & clean-trained & pinn & 15.377 & 0.395 & 0.057 & 1.210 \\
+FD004 & completeness\_MAR & missingness-augmented & lstm & 14.309 & 0.314 & 0.040 & 1.136 \\
+FD004 & completeness\_MAR & missingness-augmented & transformer & 15.296 & 0.249 & 0.036 & 1.068 \\
+FD004 & completeness\_MAR & missingness-augmented & pinn & 15.059 & 0.192 & 0.092 & 1.084 \\
+FD004 & completeness\_MAR & augmented + mask channels & lstm & 14.260 & 0.288 & 0.037 & 1.116 \\
+FD004 & completeness\_MAR & augmented + mask channels & transformer & 15.254 & 0.246 & 0.019 & 1.047 \\
+FD004 & completeness\_MAR & augmented + mask channels & pinn & 13.980 & 0.306 & 0.027 & 1.064 \\
+FD004 & completeness\_MNAR & clean-trained & lstm & 14.665 & 1.101 & 0.076 & 1.809 \\
+FD004 & completeness\_MNAR & clean-trained & transformer & 16.450 & 1.097 & 0.164 & 1.835 \\
+FD004 & completeness\_MNAR & clean-trained & pinn & 15.377 & 1.107 & 0.154 & 1.757 \\
+FD004 & completeness\_MNAR & missingness-augmented & lstm & 14.309 & 0.721 & 0.022 & 1.487 \\
+FD004 & completeness\_MNAR & missingness-augmented & transformer & 15.296 & 0.687 & 0.113 & 1.486 \\
+FD004 & completeness\_MNAR & missingness-augmented & pinn & 15.059 & 0.655 & 0.150 & 1.467 \\
+FD004 & completeness\_MNAR & augmented + mask channels & lstm & 14.260 & 0.546 & 0.067 & 1.355 \\
+FD004 & completeness\_MNAR & augmented + mask channels & transformer & 15.254 & 0.641 & 0.111 & 1.475 \\
+FD004 & completeness\_MNAR & augmented + mask channels & pinn & 13.980 & 0.598 & 0.035 & 1.319 \\
+\bottomrule
+\end{tabular}

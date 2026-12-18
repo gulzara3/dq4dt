@@ -1,17 +1,19 @@
 # Reproducing the paper
 
+> This page describes release 1.0.0 and the first submission. The revised paper is reproduced by `notebooks/DQ4DT_revision_experiments.ipynb`, as the README explains.
+
 There are three levels of reproduction, from seconds to hours.
 
 ## Level 1: recompute the analysis from released results (seconds, CPU)
 
-The sweep CSV in `results/` is the raw output of the paper run. Everything downstream can be regenerated from it.
+The sweep CSV in `legacy/v1.0.0/results/` is the raw output of the paper run. Everything downstream can be regenerated from it.
 
 ```bash
-python scripts/analyze_results.py --sweep results/sweep_results_v3.csv
-python scripts/make_figures.py --results results --out figures/regenerated
+python scripts/analyze_results.py --sweep legacy/v1.0.0/results/sweep_results_v3.csv
+python scripts/make_figures.py --results legacy/v1.0.0/results --out legacy/v1.0.0/figures/regenerated
 ```
 
-The first command prints the normalized elasticity tables, the cross-dataset breakpoint check (0.390 vs 0.388), the signature tests, and the coverage decay. It matches `results/elasticity_v3.csv` to machine precision.
+The first command prints the normalized elasticity tables, the cross-dataset breakpoint check (0.390 vs 0.388), the signature tests, and the coverage decay. It matches `legacy/v1.0.0/results/elasticity_v3.csv` to machine precision.
 
 ## Level 2: smoke test the full pipeline (about an hour, one GPU)
 
@@ -27,7 +29,7 @@ This runs FD001 only, three seeds, three severities, and shortened training. It 
 python scripts/run_benchmark.py --root ./runs/full
 ```
 
-Or from the original notebook: open `notebooks/DQ4DT_benchmark_v3_final.ipynb` in Google Colab on an L4 runtime and run all cells. The notebook persists to Google Drive and resumes after disconnects.
+Or from the original notebook: open `legacy/v1.0.0/notebooks/DQ4DT_benchmark_v3_final.ipynb` in Google Colab on an L4 runtime and run all cells. The notebook persists to Google Drive and resumes after disconnects.
 
 Outputs land in `./runs/full`:
 

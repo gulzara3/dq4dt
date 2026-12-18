@@ -1,0 +1,67 @@
+% Elasticity ratios and differences at matched injected magnitude
+\begin{tabular}{lllrrrrrr}
+\toprule
+subset & model & ratio & value & lo & hi & difference & diff\_lo & diff\_hi \\
+\midrule
+FD001 & lstm & bias(offset+noise)/noise & 8.441 & 5.711 & 14.673 & 2.028 & 1.496 & 2.639 \\
+FD001 & lstm & offset/noise & 8.013 & 5.393 & 13.779 & 1.912 & 1.396 & 2.491 \\
+FD001 & lstm & MNAR/MCAR & 3.849 & 2.521 & 6.024 & 0.785 & 0.450 & 1.243 \\
+FD001 & lstm & MNAR/MAR & 3.439 & 2.279 & 5.298 & 0.752 & 0.413 & 1.181 \\
+FD001 & transformer & bias(offset+noise)/noise & 7.130 & 4.435 & 18.570 & 2.407 & 1.791 & 3.230 \\
+FD001 & transformer & offset/noise & 7.090 & 4.298 & 18.474 & 2.392 & 1.675 & 3.386 \\
+FD001 & transformer & MNAR/MCAR & 8.038 & -32.468 & 50.266 & 1.255 & 0.833 & 1.841 \\
+FD001 & transformer & MNAR/MAR & 9.144 & -46.496 & 62.629 & 1.276 & 0.845 & 1.858 \\
+FD001 & pinn & bias(offset+noise)/noise & 2.286 & 1.731 & 3.188 & 1.043 & 0.632 & 1.533 \\
+FD001 & pinn & offset/noise & 1.603 & 1.083 & 2.326 & 0.490 & 0.064 & 0.953 \\
+FD001 & pinn & MNAR/MCAR & 2.938 & 2.007 & 4.876 & 0.693 & 0.375 & 1.080 \\
+FD001 & pinn & MNAR/MAR & 2.683 & 1.830 & 4.093 & 0.659 & 0.328 & 1.079 \\
+FD002 & lstm & bias(offset+noise)/noise & 6.648 & 5.396 & 8.571 & 2.161 & 1.727 & 2.685 \\
+FD002 & lstm & offset/noise & 5.667 & 4.483 & 7.349 & 1.786 & 1.342 & 2.333 \\
+FD002 & lstm & MNAR/MCAR & 1.989 & 1.543 & 2.557 & 0.459 & 0.243 & 0.710 \\
+FD002 & lstm & MNAR/MAR & 2.288 & 1.728 & 3.248 & 0.519 & 0.311 & 0.761 \\
+FD002 & transformer & bias(offset+noise)/noise & 4.021 & 3.181 & 5.376 & 1.728 & 1.370 & 2.136 \\
+FD002 & transformer & offset/noise & 3.277 & 2.482 & 4.463 & 1.302 & 0.946 & 1.722 \\
+FD002 & transformer & MNAR/MCAR & 5.167 & 3.703 & 7.219 & 1.558 & 1.052 & 2.122 \\
+FD002 & transformer & MNAR/MAR & 4.532 & 3.115 & 6.601 & 1.506 & 0.989 & 2.080 \\
+FD002 & pinn & bias(offset+noise)/noise & 3.055 & 2.486 & 3.888 & 1.191 & 0.884 & 1.540 \\
+FD002 & pinn & offset/noise & 2.347 & 1.734 & 3.255 & 0.781 & 0.451 & 1.176 \\
+FD002 & pinn & MNAR/MCAR & 2.185 & 1.789 & 2.776 & 0.544 & 0.357 & 0.769 \\
+FD002 & pinn & MNAR/MAR & 2.249 & 1.780 & 3.057 & 0.557 & 0.351 & 0.782 \\
+FD003 & lstm & bias(offset+noise)/noise & 0.852 & 0.486 & 1.129 & -0.142 & -0.419 & 0.144 \\
+FD003 & lstm & offset/noise & 0.308 & -0.214 & 0.632 & -0.663 & -0.974 & -0.372 \\
+FD003 & lstm & MNAR/MCAR & 2.917 & 2.116 & 4.322 & 0.944 & 0.604 & 1.403 \\
+FD003 & lstm & MNAR/MAR & 2.936 & 2.154 & 4.336 & 0.947 & 0.613 & 1.428 \\
+FD003 & transformer & bias(offset+noise)/noise & 2.563 & 2.013 & 3.455 & 1.440 & 0.908 & 2.192 \\
+FD003 & transformer & offset/noise & 1.492 & 1.020 & 1.981 & 0.453 & 0.016 & 1.007 \\
+FD003 & transformer & MNAR/MCAR & 3.395 & 2.547 & 4.768 & 0.909 & 0.578 & 1.385 \\
+FD003 & transformer & MNAR/MAR & 3.415 & 2.561 & 4.838 & 0.911 & 0.566 & 1.397 \\
+FD003 & pinn & bias(offset+noise)/noise & 1.469 & 1.110 & 1.845 & 0.533 & 0.098 & 1.128 \\
+FD003 & pinn & offset/noise & 0.771 & 0.340 & 1.108 & -0.260 & -0.619 & 0.142 \\
+FD003 & pinn & MNAR/MCAR & 3.297 & 2.167 & 6.952 & 0.771 & 0.463 & 1.193 \\
+FD003 & pinn & MNAR/MAR & 3.651 & 2.393 & 10.408 & 0.803 & 0.507 & 1.223 \\
+FD004 & lstm & bias(offset+noise)/noise & 2.671 & 2.168 & 3.263 & 0.902 & 0.627 & 1.236 \\
+FD004 & lstm & offset/noise & 2.339 & 1.780 & 2.962 & 0.723 & 0.429 & 1.053 \\
+FD004 & lstm & MNAR/MCAR & 2.336 & 1.852 & 2.989 & 0.656 & 0.443 & 0.926 \\
+FD004 & lstm & MNAR/MAR & 2.215 & 1.709 & 2.947 & 0.629 & 0.412 & 0.891 \\
+FD004 & transformer & bias(offset+noise)/noise & 2.444 & 2.100 & 2.906 & 0.958 & 0.744 & 1.208 \\
+FD004 & transformer & offset/noise & 1.183 & 0.908 & 1.486 & 0.122 & -0.062 & 0.305 \\
+FD004 & transformer & MNAR/MCAR & 3.150 & 2.432 & 4.224 & 0.763 & 0.517 & 1.071 \\
+FD004 & transformer & MNAR/MAR & 3.586 & 2.710 & 4.988 & 0.806 & 0.571 & 1.107 \\
+FD004 & pinn & bias(offset+noise)/noise & 1.450 & 1.087 & 1.866 & 0.286 & 0.059 & 0.603 \\
+FD004 & pinn & offset/noise & 0.877 & 0.417 & 1.511 & -0.079 & -0.405 & 0.332 \\
+FD004 & pinn & MNAR/MCAR & 2.640 & 2.073 & 3.423 & 0.714 & 0.520 & 0.939 \\
+FD004 & pinn & MNAR/MAR & 2.714 & 2.050 & 3.792 & 0.726 & 0.522 & 0.959 \\
+N-DS02 & lstm & bias(offset+noise)/noise & 0.972 & 0.921 & 1.021 & -0.039 & -0.138 & 0.022 \\
+N-DS02 & lstm & offset/noise & 0.612 & 0.498 & 0.738 & -0.540 & -1.180 & -0.100 \\
+N-DS02 & lstm & MNAR/MCAR & 2.806 & 2.274 & 3.580 & 0.926 & 0.239 & 1.830 \\
+N-DS02 & lstm & MNAR/MAR & 1.551 & 1.350 & 1.819 & 0.511 & 0.116 & 1.049 \\
+N-DS02 & transformer & bias(offset+noise)/noise & 1.134 & 1.022 & 1.229 & 0.516 & 0.076 & 0.922 \\
+N-DS02 & transformer & offset/noise & 0.878 & 0.746 & 1.009 & -0.469 & -0.982 & 0.031 \\
+N-DS02 & transformer & MNAR/MCAR & 1.835 & 1.606 & 2.124 & 1.841 & 1.270 & 2.515 \\
+N-DS02 & transformer & MNAR/MAR & 1.620 & 1.447 & 1.836 & 1.549 & 1.111 & 2.089 \\
+N-DS02 & pinn & bias(offset+noise)/noise & 1.164 & 1.024 & 1.311 & 0.461 & 0.074 & 0.829 \\
+N-DS02 & pinn & offset/noise & 0.735 & 0.539 & 0.998 & -0.744 & -1.475 & -0.007 \\
+N-DS02 & pinn & MNAR/MCAR & 3.786 & 3.167 & 4.960 & 2.128 & 1.799 & 2.506 \\
+N-DS02 & pinn & MNAR/MAR & 1.784 & 1.405 & 2.355 & 1.271 & 0.825 & 1.779 \\
+\bottomrule
+\end{tabular}

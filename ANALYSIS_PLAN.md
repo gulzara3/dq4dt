@@ -7,10 +7,6 @@ Author: Gulzar Alam, Ulster University
 Purpose of this file: to fix, before any new data are looked at, the hypotheses, estimators and
 decision rules used in the revision. The commit that adds this file is the time stamp.
 
-**Before you run it.** Commit `docs/analysis_plan_TR-2026-1676.md` to the repository first.
-That dated commit is the time-stamped record for the FD002 and FD003 confirmation tests
-(Reviewer 3, M4).
-
 ## 1. What has and has not been seen
 
 Seen before this plan was written:
@@ -48,8 +44,8 @@ FD002, FD003 and N-CMAPSS DS02 defined below are pre-registered.
 - Severity grid: 21 equally spaced levels of the physical parameter from zero to the maximum of
   the submitted paper. Timeliness uses delays 0 to 8 cycles. The three missingness dimensions
   are swept further, to a probability of 0.70 in steps of 0.025, so that a breakpoint between
-  0.4 and 0.5 is not confused with the edge of the tested range. Elasticities use the levels
-  up to the submitted maximum of 0.50. Breakpoint estimation uses every level.
+  0.4 and 0.5 is not confused with the edge of the tested range. Elasticities use the levels up
+  to the submitted maximum of 0.50. Breakpoint estimation uses every level.
 - Each corruption is realised 5 times and averaged. The same realisations are used for every
   model and every injection protocol.
 - Uncertainty: 1,000 bootstrap resamples over seeds and over test engines. Intervals are 95%
@@ -121,8 +117,8 @@ Equivalence of its location with FD001 is reported but not predicted.
 
 Family: two pairs (missing not at random with timeliness; bias with consistency) by three
 architectures, at severity 5, eight seeds, two-sided Wilcoxon signed-rank test, Holm correction
-within the family, on the RMSE scale. The same gaps are reported on the MSE scale. The two
-pairs were chosen on mechanistic grounds before the original runs. A screen of all 28 pairs is
+within the family, on the RMSE scale. The same gaps are reported on the MSE scale. The two pairs
+were chosen on mechanistic grounds before the original runs. A screen of all 28 pairs is
 reported as exploratory, with Benjamini-Hochberg q-values.
 
 No directional prediction is registered for FD002, FD003 or N-CMAPSS DS02.
@@ -185,3 +181,49 @@ run on FD002 and FD003 have now been seen. N-CMAPSS DS02 has still not been open
    sensitivity check. Prediction P5 is judged on the full set, as registered.
 3. A formatting error in the last cell, which stopped the run after all tables were written,
    is corrected. It changes no number.
+
+### Amendment 2, 18 December 2026
+
+Made after all runs were complete. It records the status of this plan, the deviations from it and
+the outcome of each prediction. No prediction, estimator or decision rule was changed.
+
+**Status of this plan.** The plan was written before the first run of the revision notebook, and
+Amendment 1 was written before N-CMAPSS was opened. The file was first added to the public
+repository on 17 December 2026 as `docs/analysis_plan_TR-2026-1676.md` (commit 6a1088a), on the
+same day as the runs, and Amendment 1 was added later that day (commit d8a7ecc). Commit dates are
+set by the author's machine, and these commits do not establish that the plan preceded the runs.
+The plan therefore has no independent time stamp. For that reason the paper does not call the
+tests on FD002, FD003 and N-CMAPSS DS02 pre-registered. It describes them as a held-out
+confirmation with predictions fixed in this plan. The word "pre-registered" in Sections 1 and 3
+above must be read in that sense, and the sentence in the header that the commit is the time stamp
+no longer applies. The file was moved to `ANALYSIS_PLAN.md` in release 2.0.0.
+
+**Deviations.**
+
+1. N-CMAPSS test windows. Section 2 says that all non-overlapping windows of the test units are
+   evaluated. The implementation takes one window of 50 samples every 100 samples, which is every
+   second non-overlapping window.
+2. Models selected during the MSE warm-up. With N-CMAPSS included, 12 of 120 surrogates are
+   affected: five transformers on FD002, one on FD004, five LSTMs and one transformer on N-CMAPSS.
+3. Convergence on N-CMAPSS. The LSTM did not converge in five of eight seeds. All seeds are kept,
+   as planned, and the paper bases its N-CMAPSS conclusions on the other two architectures.
+
+**Outcomes.**
+
+- P1, architecture contrasts. FD002 and FD003: 10 of 12 directions hold, one-sided sign test
+  p = 0.019, two-sided p = 0.039. Confirmed. N-CMAPSS DS02: 3 of 6, p = 0.656. Not confirmed.
+  FD004 (held out in the submitted paper): 5 of 6, p = 0.109.
+- P2, orderings. Missing not at random above missing completely at random: the interval of the
+  difference excludes zero in 15 of 15 architecture and dataset pairs. Confirmed. Offset above
+  noise: 8 of 15 pairs, reversed in 3. Not confirmed as a general ordering.
+- P3, collapse points. Missing not at random shows a collapse point on FD002 and FD003, equivalent
+  in location to FD001. Confirmed. It also shows one on N-CMAPSS DS02, as predicted, at a lower
+  location (0.302 against 0.365 to 0.392).
+- P4, interactions. No direction was predicted. On C-MAPSS, 8 of 24 planned tests are significant
+  after Holm correction, with different signs.
+- P5, interval reliability. Mean 90% coverage at maximum severity is below 0.90 for every method.
+  Confirmed. The highest value is 0.71.
+- Monitor rule. Both criteria are met on all four C-MAPSS subsets. The monitor is described as
+  validated, with its weak offset detection on multi-regime data stated.
+- Budget rule. The false-admit rate at a target of 1.3 is 23% and 11% on FD001. The rule fails, so
+  budgets are presented as illustrative and are removed from the abstract and the contributions.

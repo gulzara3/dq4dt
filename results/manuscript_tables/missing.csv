@@ -1,0 +1,10 @@
+Handling,Training,MCAR,MAR,MNAR
+LOCF,clean,0.38,0.38,1.22
+Linear interpolation,clean,0.31,0.29,1.33
+Mean fill,clean,1.53,1.49,3.65
+"FD001: LOCF, clean-trained",16.1,0.27,0.29,1.19
+"FD001: LOCF, augmented",13.3,0.36,0.37,0.55
+"FD001: LOCF, augmented + mask",13.3,0.30,0.29,0.37
+"FD004: LOCF, clean-trained",15.5,0.41,0.41,1.10
+"FD004: LOCF, augmented",14.9,0.29,0.25,0.69
+"FD004: LOCF, augmented + mask",14.5,0.31,0.28,0.60

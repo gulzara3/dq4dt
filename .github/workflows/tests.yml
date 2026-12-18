@@ -2,7 +2,7 @@ name: tests
 
 on:
   push:
-    branches: [main]
+    branches: [master, main]
   pull_request:
 
 jobs:
@@ -23,5 +23,5 @@ jobs:
           pip install -e .
       - name: Run tests
         run: python -m pytest tests/ -q
-      - name: Recompute analysis from released results
+      - name: Recompute the release 1.0.0 analysis from its released results
         run: python scripts/analyze_results.py --boot 50 --out /tmp/recomputed

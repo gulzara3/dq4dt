@@ -1,0 +1,573 @@
+{
+ "repo_commit": "30a83a3c8a0e77f792fdfc17c0ee4d9d07ade3f2",
+ "smoke": false,
+ "config": {
+  "subsets": [
+   "FD001",
+   "FD002",
+   "FD003",
+   "FD004",
+   "N-DS02"
+  ],
+  "discovery": "FD001",
+  "heldout": [
+   "FD004"
+  ],
+  "preregistered": [
+   "FD002",
+   "FD003"
+  ],
+  "models": [
+   "lstm",
+   "transformer",
+   "pinn"
+  ],
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "n_levels": 21,
+  "reps": 5,
+  "n_boot": 1000,
+  "mc_passes": 20,
+  "ens_size": 5,
+  "n_scen": 240,
+  "side_subsets": [
+   "FD001",
+   "FD004"
+  ],
+  "external": [],
+  "ncmapss": true,
+  "monitor_subsets": [
+   "FD001",
+   "FD002",
+   "FD003",
+   "FD004"
+  ]
+ },
+ "torch": "2.14.1+cu130",
+ "device": "cuda",
+ "ncmapss": {
+  "train_units": [
+   2,
+   5,
+   10,
+   18,
+   20
+  ],
+  "val_units": [
+   16
+  ],
+  "test_units": [
+   11,
+   14,
+   15
+  ],
+  "features": [
+   "alt",
+   "Mach",
+   "TRA",
+   "T2",
+   "T24",
+   "T30",
+   "T48",
+   "T50",
+   "P15",
+   "P2",
+   "P21",
+   "P24",
+   "Ps30",
+   "P40",
+   "P50",
+   "Nf",
+   "Nc",
+   "Wf"
+  ],
+  "flight_cycles_in_test": 202,
+  "sampling_hz": 0.1,
+  "window": 50,
+  "rul_unit": "flight cycles",
+  "source": "file placed in the NCMAPSS folder",
+  "file_name": "N-CMAPSS_DS02-006.h5",
+  "sha256": "47971a68b239ecb756833218a95d68ded6eb7e63ee84e86671c8b188de1ca765",
+  "file_bytes": 2450472504
+ },
+ "models_selected_in_mse_warmup": [
+  "FD002|transformer|seed0",
+  "FD002|transformer|seed1",
+  "FD002|transformer|seed3",
+  "FD002|transformer|seed5",
+  "FD002|transformer|seed6",
+  "FD004|transformer|seed7",
+  "N-DS02|lstm|seed0",
+  "N-DS02|lstm|seed1",
+  "N-DS02|lstm|seed3",
+  "N-DS02|lstm|seed4",
+  "N-DS02|lstm|seed5",
+  "N-DS02|transformer|seed0"
+ ],
+ "monitor_ms_per_window_cpu": 0.011463165283203125,
+ "released_cells": {
+  "rows": 1440,
+  "distinct": 1230
+ },
+ "fig10_clean_rmse_seed0_FD001_transformer": 16.823131561279297,
+ "distinct_evaluations_fine_sweep": {
+  "F|FD001": 4632,
+  "F|FD002": 4632,
+  "S-sens|FD002": 4632,
+  "S-all|FD002": 4632,
+  "F|FD003": 4632,
+  "F|FD004": 4632,
+  "S-sens|FD004": 4632,
+  "S-all|FD004": 4632,
+  "F|N-DS02": 4632
+ },
+ "monte_carlo_realisations": 5,
+ "bootstrap_resamples": 1000,
+ "seeds": 8,
+ "collapse_points": {
+  "FD001|accuracy": {
+   "psi_theta": 0.3237,
+   "lo": 0.21,
+   "hi": 0.3711,
+   "collapse": false
+  },
+  "FD001|offset": {
+   "psi_theta": 0.1586,
+   "lo": 0.1058,
+   "hi": 0.2195,
+   "collapse": true
+  },
+  "FD001|accuracy_bias": {
+   "psi_theta": 0.1356,
+   "lo": 0.1004,
+   "hi": 0.1951,
+   "collapse": true
+  },
+  "FD001|completeness_MCAR": {
+   "psi_theta": 0.5105,
+   "lo": 0.4143,
+   "hi": 0.6245,
+   "collapse": true
+  },
+  "FD001|completeness_MAR": {
+   "psi_theta": 0.4518,
+   "lo": 0.3883,
+   "hi": 0.5463,
+   "collapse": true
+  },
+  "FD001|completeness_MNAR": {
+   "psi_theta": 0.3687,
+   "lo": 0.3573,
+   "hi": 0.3834,
+   "collapse": true
+  },
+  "FD001|timeliness": {
+   "psi_theta": 5.0752,
+   "lo": 1.9925,
+   "hi": 7.0,
+   "collapse": false
+  },
+  "FD001|consistency": {
+   "psi_theta": 0.1312,
+   "lo": 0.0816,
+   "hi": 0.19,
+   "collapse": true
+  },
+  "FD001|drift": {
+   "psi_theta": 0.2214,
+   "lo": 0.165,
+   "hi": 0.2778,
+   "collapse": true
+  },
+  "FD002|accuracy": {
+   "psi_theta": 0.3602,
+   "lo": 0.2871,
+   "hi": 0.3792,
+   "collapse": false
+  },
+  "FD002|offset": {
+   "psi_theta": 0.2547,
+   "lo": 0.2222,
+   "hi": 0.2858,
+   "collapse": false
+  },
+  "FD002|accuracy_bias": {
+   "psi_theta": 0.2249,
+   "lo": 0.1735,
+   "hi": 0.2533,
+   "collapse": false
+  },
+  "FD002|completeness_MCAR": {
+   "psi_theta": 0.4339,
+   "lo": 0.3834,
+   "hi": 0.5447,
+   "collapse": true
+  },
+  "FD002|completeness_MAR": {
+   "psi_theta": 0.3671,
+   "lo": 0.2954,
+   "hi": 0.5496,
+   "collapse": false
+  },
+  "FD002|completeness_MNAR": {
+   "psi_theta": 0.3638,
+   "lo": 0.3541,
+   "hi": 0.3818,
+   "collapse": true
+  },
+  "FD002|timeliness": {
+   "psi_theta": 7.0,
+   "lo": 1.9925,
+   "hi": 7.0,
+   "collapse": false
+  },
+  "FD002|consistency": {
+   "psi_theta": 0.2102,
+   "lo": 0.1289,
+   "hi": 0.2688,
+   "collapse": true
+  },
+  "FD002|drift": {
+   "psi_theta": 0.1064,
+   "lo": 0.0883,
+   "hi": 0.7831,
+   "collapse": false
+  },
+  "FD003|accuracy": {
+   "psi_theta": 0.1491,
+   "lo": 0.1071,
+   "hi": 0.256,
+   "collapse": true
+  },
+  "FD003|offset": {
+   "psi_theta": 0.2831,
+   "lo": 0.1707,
+   "hi": 0.4035,
+   "collapse": false
+  },
+  "FD003|accuracy_bias": {
+   "psi_theta": 0.2222,
+   "lo": 0.1302,
+   "hi": 0.3183,
+   "collapse": false
+  },
+  "FD003|completeness_MCAR": {
+   "psi_theta": 0.4192,
+   "lo": 0.2123,
+   "hi": 0.4714,
+   "collapse": false
+  },
+  "FD003|completeness_MAR": {
+   "psi_theta": 0.4681,
+   "lo": 0.3997,
+   "hi": 0.6701,
+   "collapse": false
+  },
+  "FD003|completeness_MNAR": {
+   "psi_theta": 0.3981,
+   "lo": 0.3883,
+   "hi": 0.4111,
+   "collapse": true
+  },
+  "FD003|timeliness": {
+   "psi_theta": 6.6241,
+   "lo": 1.0,
+   "hi": 7.0,
+   "collapse": false
+  },
+  "FD003|consistency": {
+   "psi_theta": 0.1402,
+   "lo": 0.0883,
+   "hi": 0.95,
+   "collapse": false
+  },
+  "FD003|drift": {
+   "psi_theta": 0.6229,
+   "lo": 0.5688,
+   "hi": 0.6816,
+   "collapse": false
+  },
+  "FD004|accuracy": {
+   "psi_theta": 0.2844,
+   "lo": 0.2249,
+   "hi": 0.4983,
+   "collapse": false
+  },
+  "FD004|offset": {
+   "psi_theta": 0.2804,
+   "lo": 0.1965,
+   "hi": 0.3183,
+   "collapse": false
+  },
+  "FD004|accuracy_bias": {
+   "psi_theta": 0.2195,
+   "lo": 0.1274,
+   "hi": 0.2926,
+   "collapse": false
+  },
+  "FD004|completeness_MCAR": {
+   "psi_theta": 0.4681,
+   "lo": 0.315,
+   "hi": 0.5072,
+   "collapse": false
+  },
+  "FD004|completeness_MAR": {
+   "psi_theta": 0.416,
+   "lo": 0.328,
+   "hi": 0.5007,
+   "collapse": false
+  },
+  "FD004|completeness_MNAR": {
+   "psi_theta": 0.3932,
+   "lo": 0.3867,
+   "hi": 0.4046,
+   "collapse": true
+  },
+  "FD004|timeliness": {
+   "psi_theta": 1.0,
+   "lo": 1.0,
+   "hi": 7.0,
+   "collapse": false
+  },
+  "FD004|consistency": {
+   "psi_theta": 0.2237,
+   "lo": 0.1357,
+   "hi": 0.2733,
+   "collapse": true
+  },
+  "FD004|drift": {
+   "psi_theta": 0.7109,
+   "lo": 0.6658,
+   "hi": 0.7402,
+   "collapse": false
+  },
+  "N-DS02|accuracy": {
+   "psi_theta": 0.3399,
+   "lo": 0.3102,
+   "hi": 0.3683,
+   "collapse": false
+  },
+  "N-DS02|offset": {
+   "psi_theta": 0.0422,
+   "lo": 0.0368,
+   "hi": 0.4563,
+   "collapse": false
+  },
+  "N-DS02|accuracy_bias": {
+   "psi_theta": 0.344,
+   "lo": 0.2939,
+   "hi": 0.3711,
+   "collapse": false
+  },
+  "N-DS02|completeness_MCAR": {
+   "psi_theta": 0.3899,
+   "lo": 0.3622,
+   "hi": 0.4844,
+   "collapse": false
+  },
+  "N-DS02|completeness_MAR": {
+   "psi_theta": 0.2857,
+   "lo": 0.258,
+   "hi": 0.3101,
+   "collapse": true
+  },
+  "N-DS02|completeness_MNAR": {
+   "psi_theta": 0.3085,
+   "lo": 0.2922,
+   "hi": 0.3166,
+   "collapse": true
+  },
+  "N-DS02|timeliness": {
+   "psi_theta": 1.0,
+   "lo": 1.0,
+   "hi": 7.0,
+   "collapse": false
+  },
+  "N-DS02|consistency": {
+   "psi_theta": 0.2305,
+   "lo": 0.2237,
+   "hi": 0.2711,
+   "collapse": false
+  },
+  "N-DS02|drift": {
+   "psi_theta": 0.0816,
+   "lo": 0.068,
+   "hi": 0.7628,
+   "collapse": false
+  }
+ },
+ "sign_tests": [
+  {
+   "set": "discovery (FD001)",
+   "predictions": 6,
+   "direction_confirmed": 6,
+   "ci_excludes_zero": 3,
+   "sign_test_one_sided": 0.015625,
+   "sign_test_two_sided": 0.03125
+  },
+  {
+   "set": "held-out (FD004)",
+   "predictions": 6,
+   "direction_confirmed": 5,
+   "ci_excludes_zero": 4,
+   "sign_test_one_sided": 0.109375,
+   "sign_test_two_sided": 0.21875
+  },
+  {
+   "set": "pre-registered (FD002, FD003)",
+   "predictions": 12,
+   "direction_confirmed": 10,
+   "ci_excludes_zero": 9,
+   "sign_test_one_sided": 0.019287109375,
+   "sign_test_two_sided": 0.03857421875
+  },
+  {
+   "set": "pre-registered, external (N-CMAPSS DS02)",
+   "predictions": 6,
+   "direction_confirmed": 3,
+   "ci_excludes_zero": 2,
+   "sign_test_one_sided": 0.65625,
+   "sign_test_two_sided": 1.0
+  },
+  {
+   "set": "all held-out, descriptive only",
+   "predictions": 24,
+   "direction_confirmed": 18,
+   "ci_excludes_zero": 15,
+   "sign_test_one_sided": 0.011327922344207764,
+   "sign_test_two_sided": 0.022655844688415527
+  }
+ ],
+ "tables": [
+  "T_R10_interactions.csv",
+  "T_R10_interactions.tex",
+  "T_R11_injection_points.csv",
+  "T_R11_injection_points.tex",
+  "T_R12_uq_long.csv",
+  "T_R12_uq_long.tex",
+  "T_R12b_uq_summary.csv",
+  "T_R12b_uq_summary.tex",
+  "T_R12c_uq_per_dimension.csv",
+  "T_R12c_uq_per_dimension.tex",
+  "T_R13_imputers.csv",
+  "T_R13_imputers.tex",
+  "T_R13b_mask_aware.csv",
+  "T_R13b_mask_aware.tex",
+  "T_R14_decision_level.csv",
+  "T_R14_decision_level.tex",
+  "T_R15_monitor_validation.csv",
+  "T_R15_monitor_validation.tex",
+  "T_R15b_estimator_accuracy.csv",
+  "T_R15b_estimator_accuracy.tex",
+  "T_R16_monitor_streams.csv",
+  "T_R16_monitor_streams.tex",
+  "T_R17_budget_validation.csv",
+  "T_R17_budget_validation.tex",
+  "T_R18_operating_setting_scaling.csv",
+  "T_R18_operating_setting_scaling.tex",
+  "T_R19_released_vs_revised.csv",
+  "T_R19_released_vs_revised.tex",
+  "T_R1_operator_spec.csv",
+  "T_R1_operator_spec.tex",
+  "T_R2_training_log.csv",
+  "T_R2_training_log.tex",
+  "T_R3_hyperparameters.csv",
+  "T_R3_hyperparameters.tex",
+  "T_R4_clean_baselines.csv",
+  "T_R4_clean_baselines.tex",
+  "T_R4_clean_per_seed.csv",
+  "T_R4_clean_per_seed.tex",
+  "T_R5_elasticity_long.csv",
+  "T_R5_elasticity_long.tex",
+  "T_R5_elasticity_rel.csv",
+  "T_R5_elasticity_rel.tex",
+  "T_R5b_ratios.csv",
+  "T_R5b_ratios.tex",
+  "T_R5c_order_of_operations.csv",
+  "T_R5c_order_of_operations.tex",
+  "T_R6_breakpoints.csv",
+  "T_R6_breakpoints.tex",
+  "T_R7_H2_all_dimensions.csv",
+  "T_R7_H2_all_dimensions.tex",
+  "T_R8_scaling_argument.csv",
+  "T_R8_scaling_argument.tex",
+  "T_R9_architecture_contrasts.csv",
+  "T_R9_architecture_contrasts.tex",
+  "T_R9b_signature_sign_tests.csv",
+  "T_R9b_signature_sign_tests.tex",
+  "_monitor_scenarios_FD001.csv",
+  "_monitor_scenarios_FD002.csv",
+  "_monitor_scenarios_FD003.csv",
+  "_monitor_scenarios_FD004.csv"
+ ],
+ "figures": [
+  "F_R1_dose_response_fine_grid.pdf",
+  "F_R1_dose_response_fine_grid.png",
+  "F_R2_breakpoint_forest.pdf",
+  "F_R2_breakpoint_forest.png",
+  "F_R3_coverage_by_dimension_FD001.pdf",
+  "F_R3_coverage_by_dimension_FD001.png",
+  "F_R3_coverage_by_dimension_FD002.pdf",
+  "F_R3_coverage_by_dimension_FD002.png",
+  "F_R3_coverage_by_dimension_FD003.pdf",
+  "F_R3_coverage_by_dimension_FD003.png",
+  "F_R3_coverage_by_dimension_FD004.pdf",
+  "F_R3_coverage_by_dimension_FD004.png",
+  "F_R3_coverage_by_dimension_N-DS02.pdf",
+  "F_R3_coverage_by_dimension_N-DS02.png",
+  "F_R4_interval_width_vs_error_FD001.pdf",
+  "F_R4_interval_width_vs_error_FD001.png",
+  "F_R4_interval_width_vs_error_FD002.pdf",
+  "F_R4_interval_width_vs_error_FD002.png",
+  "F_R4_interval_width_vs_error_FD003.pdf",
+  "F_R4_interval_width_vs_error_FD003.png",
+  "F_R4_interval_width_vs_error_FD004.pdf",
+  "F_R4_interval_width_vs_error_FD004.png",
+  "F_R4_interval_width_vs_error_N-DS02.pdf",
+  "F_R4_interval_width_vs_error_N-DS02.png",
+  "F_R5_reliability_FD001_transformer.pdf",
+  "F_R5_reliability_FD001_transformer.png",
+  "F_R5_reliability_FD002_transformer.pdf",
+  "F_R5_reliability_FD002_transformer.png",
+  "F_R5_reliability_FD003_transformer.pdf",
+  "F_R5_reliability_FD003_transformer.png",
+  "F_R5_reliability_FD004_transformer.pdf",
+  "F_R5_reliability_FD004_transformer.png",
+  "F_R5_reliability_N-DS02_transformer.pdf",
+  "F_R5_reliability_N-DS02_transformer.png",
+  "F_R6_missed_failures_FD001.pdf",
+  "F_R6_missed_failures_FD001.png",
+  "F_R6_missed_failures_FD002.pdf",
+  "F_R6_missed_failures_FD002.png",
+  "F_R6_missed_failures_FD003.pdf",
+  "F_R6_missed_failures_FD003.png",
+  "F_R6_missed_failures_FD004.pdf",
+  "F_R6_missed_failures_FD004.png",
+  "F_R6_missed_failures_N-DS02.pdf",
+  "F_R6_missed_failures_N-DS02.png",
+  "F_R7_monitor_validation_FD001.pdf",
+  "F_R7_monitor_validation_FD001.png",
+  "F_R7_monitor_validation_FD002.pdf",
+  "F_R7_monitor_validation_FD002.png",
+  "F_R7_monitor_validation_FD003.pdf",
+  "F_R7_monitor_validation_FD003.png",
+  "F_R7_monitor_validation_FD004.pdf",
+  "F_R7_monitor_validation_FD004.png",
+  "F_R8_budget_FD001_completeness_MNAR_timeliness.pdf",
+  "F_R8_budget_FD001_completeness_MNAR_timeliness.png",
+  "F_R8_budget_FD001_offset_drift.pdf",
+  "F_R8_budget_FD001_offset_drift.png",
+  "F_R8_budget_FD004_completeness_MNAR_timeliness.pdf",
+  "F_R8_budget_FD004_completeness_MNAR_timeliness.png",
+  "F_R8_budget_FD004_offset_drift.pdf",
+  "F_R8_budget_FD004_offset_drift.png"
+ ]
+}

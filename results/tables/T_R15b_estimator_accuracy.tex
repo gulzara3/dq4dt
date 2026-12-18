@@ -1,0 +1,31 @@
+% Online estimator accuracy per dimension and cross-talk when the dimension is absent
+\begin{tabular}{llrrrrr}
+\toprule
+subset & dimension & active\_scenarios & spearman & mae\_share\_of\_range & mean\_estimate\_when\_absent & estimate\_on\_clean\_windows \\
+\midrule
+FD001 & accuracy & 202 & 0.773 & 0.144 & 0.133 & 0.015 \\
+FD001 & offset & 116 & 0.835 & 0.102 & 0.137 & 0.004 \\
+FD001 & drift & 98 & 0.997 & 0.022 & 0.063 & 0.004 \\
+FD001 & consistency & 96 & 0.981 & 0.066 & 0.147 & 0.008 \\
+FD001 & completeness & 258 & 0.963 & 0.102 & 0.000 & 0.000 \\
+FD001 & timeliness & 98 & 0.987 & 0.039 & 0.001 & 0.000 \\
+FD002 & accuracy & 188 & 0.534 & 0.316 & 0.138 & 0.049 \\
+FD002 & offset & 98 & 0.889 & 0.114 & 0.178 & 0.030 \\
+FD002 & drift & 94 & 0.936 & 0.060 & 0.095 & 0.035 \\
+FD002 & consistency & 98 & 0.982 & 0.064 & 0.163 & 0.027 \\
+FD002 & completeness & 260 & 0.981 & 0.101 & 0.000 & 0.000 \\
+FD002 & timeliness & 110 & 0.957 & 0.047 & 0.003 & 0.004 \\
+FD003 & accuracy & 186 & 0.772 & 0.354 & 0.015 & 0.008 \\
+FD003 & offset & 84 & 0.939 & 0.112 & 0.150 & 0.019 \\
+FD003 & drift & 88 & 0.965 & 0.066 & 0.127 & 0.030 \\
+FD003 & consistency & 80 & 0.969 & 0.234 & 0.006 & 0.000 \\
+FD003 & completeness & 286 & 0.937 & 0.112 & 0.000 & 0.000 \\
+FD003 & timeliness & 114 & 0.984 & 0.044 & 0.001 & 0.000 \\
+FD004 & accuracy & 212 & 0.714 & 0.247 & 0.093 & 0.033 \\
+FD004 & offset & 110 & 0.906 & 0.164 & 0.159 & 0.062 \\
+FD004 & drift & 112 & 0.953 & 0.094 & 0.120 & 0.033 \\
+FD004 & consistency & 94 & 0.961 & 0.086 & 0.137 & 0.051 \\
+FD004 & completeness & 254 & 0.964 & 0.098 & 0.000 & 0.000 \\
+FD004 & timeliness & 102 & 0.947 & 0.046 & 0.004 & 0.009 \\
+\bottomrule
+\end{tabular}

@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software or benchmark, please cite it as below."
 title: "Data-Quality Elasticity: Benchmarking and Monitoring Digital-Twin Reliability Under Sensing Degradation"
-version: 1.0.0
-date-released: 2026-09-06
+version: 2.0.0
+date-released: 2026-12-18
 license: MIT
 repository-code: "https://github.com/gulzara3/dq4dt"
 authors:
@@ -21,8 +21,8 @@ preferred-citation:
   type: article
   title: "Data-Quality Elasticity: Benchmarking and Monitoring Digital-Twin Reliability Under Sensing Degradation"
   authors:
-    - family-names: "Ian"
-      given-names: "McChesney"
+    - family-names: "Alam"
+      given-names: "Gulzar"
   journal: "IEEE Transactions on Reliability"
   year: 2027
-  notes: "Submitted to the Special Section on Reliability for Robotics, Autonomous Systems, Digital Twins, and Agentic AI. Update with volume, pages, and DOI on publication."
+  notes: "Under revision (TR-2026-1676.R1) for the Special Section on Reliability for Robotics, Autonomous Systems, Digital Twins, and Agentic AI. Update with volume, pages, and DOI on publication."

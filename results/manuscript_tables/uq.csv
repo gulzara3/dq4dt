@@ -1,0 +1,9 @@
+Method,FD001,FD002,FD003,FD004,N-DS02
+"Single, raw",.70 / .42,.66 / .40,.74 / .41,.81 / .54,.58 / .34
+"Single, variance scaling",.87 / .56,.92 / .62,.89 / .56,.94 / .70,.88 / .60
+"Single, quantile recal.",.86 / .56,.90 / .59,.83 / .49,.88 / .60,.85 / .55
+"Single, conformal",.86 / .56,.89 / .59,.88 / .53,.88 / .60,.87 / .60
+"Single (trained head), conformal",same,.89 / .56,same,.88 / .60,.87 / .55
+"Ensemble, variance scaling",.86 / .63,.93 / .64,.88 / .60,.94 / .71,.87 / .70
+"Ensemble, conformal",.87 / .63,.90 / .61,.88 / .59,.87 / .63,.75 / .61
+"MC dropout, conformal",.88 / .54,.89 / .55,.86 / .50,.88 / .58,.86 / .61

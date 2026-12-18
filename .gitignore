@@ -27,3 +27,5 @@ venv/
 # regenerated outputs (committed figures live in figures/, not here)
 figures/regenerated/
 results/recomputed/
+legacy/v1.0.0/figures/regenerated/
+legacy/v1.0.0/results/recomputed/

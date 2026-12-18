@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-"""Regenerate the figures that depend only on CSV results.
+"""Regenerate the release 1.0.0 figures that depend only on CSV results.
 
-    python scripts/make_figures.py --results results --out figures/regenerated
+    python scripts/make_figures.py --results legacy/v1.0.0/results --out legacy/v1.0.0/figures/regenerated
 """
 
 import argparse
@@ -17,8 +17,8 @@ from dq4dt import plotting  # noqa: E402
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results", default="results")
-    ap.add_argument("--out", default="figures/regenerated")
+    ap.add_argument("--results", default="legacy/v1.0.0/results")
+    ap.add_argument("--out", default="legacy/v1.0.0/figures/regenerated")
     args = ap.parse_args()
     plotting.set_style()
 

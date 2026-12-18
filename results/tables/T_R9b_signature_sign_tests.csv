@@ -1,0 +1,6 @@
+set,predictions,direction_confirmed,ci_excludes_zero,sign_test_one_sided,sign_test_two_sided
+discovery (FD001),6,6,3,0.015625,0.03125
+held-out (FD004),6,5,4,0.109375,0.21875
+"pre-registered (FD002, FD003)",12,10,9,0.019287109375,0.03857421875
+"pre-registered, external (N-CMAPSS DS02)",6,3,2,0.65625,1.0
+"all held-out, descriptive only",24,18,15,0.011327922344207764,0.022655844688415527

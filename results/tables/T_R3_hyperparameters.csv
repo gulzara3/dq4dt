@@ -1,0 +1,4 @@
+model,parameters,learning_rate,optimizer,batch_size,schedule,max_epochs,early_stopping,mse_warmup_epochs,grad_clip,rul_cap,window,monotonicity_weight,median_epochs_run
+LSTM,118850,0.001,"AdamW (beta1 0.9, beta2 0.999, weight decay 1e-4)",256,"linear warm-up over 5% of steps, cosine decay to 1e-5",80,"validation RMSE, patience 15, margin 0.05",5,1.0,125,30,,43.5
+Transformer,407554,0.0005,"AdamW (beta1 0.9, beta2 0.999, weight decay 1e-4)",256,"linear warm-up over 5% of steps, cosine decay to 1e-5",80,"validation RMSE, patience 15, margin 0.05",5,1.0,125,30,,24.0
+Mono-TCN,47106,0.001,"AdamW (beta1 0.9, beta2 0.999, weight decay 1e-4)",256,"linear warm-up over 5% of steps, cosine decay to 1e-5",80,"validation RMSE, patience 15, margin 0.05",5,1.0,125,30,0.01,32.0

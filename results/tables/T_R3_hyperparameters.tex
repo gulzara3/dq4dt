@@ -1,0 +1,10 @@
+% Architecture and training details (model selection uses validation engines only)
+\begin{tabular}{lrrlrlrlrrrrrr}
+\toprule
+model & parameters & learning\_rate & optimizer & batch\_size & schedule & max\_epochs & early\_stopping & mse\_warmup\_epochs & grad\_clip & rul\_cap & window & monotonicity\_weight & median\_epochs\_run \\
+\midrule
+LSTM & 118850 & 0.001 & AdamW (beta1 0.9, beta2 0.999, weight decay 1e-4) & 256 & linear warm-up over 5\% of steps, cosine decay to 1e-5 & 80 & validation RMSE, patience 15, margin 0.05 & 5 & 1.000 & 125 & 30 & -- & 43.500 \\
+Transformer & 407554 & 0.001 & AdamW (beta1 0.9, beta2 0.999, weight decay 1e-4) & 256 & linear warm-up over 5\% of steps, cosine decay to 1e-5 & 80 & validation RMSE, patience 15, margin 0.05 & 5 & 1.000 & 125 & 30 & -- & 24.000 \\
+Mono-TCN & 47106 & 0.001 & AdamW (beta1 0.9, beta2 0.999, weight decay 1e-4) & 256 & linear warm-up over 5\% of steps, cosine decay to 1e-5 & 80 & validation RMSE, patience 15, margin 0.05 & 5 & 1.000 & 125 & 30 & 0.010 & 32.000 \\
+\bottomrule
+\end{tabular}

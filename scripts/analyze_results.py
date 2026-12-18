@@ -1,8 +1,9 @@
 #!/usr/bin/env python
 """Recompute elasticity, breakpoints, and cross-dataset consistency from a
-sweep CSV. Runs on CPU in seconds. Defaults to the released results.
+sweep CSV of the release 1.0.0 pipeline. Runs on CPU in seconds. Defaults to
+the released 1.0.0 results.
 
-    python scripts/analyze_results.py --sweep results/sweep_results_v3.csv
+    python scripts/analyze_results.py --sweep legacy/v1.0.0/results/sweep_results_v3.csv
 """
 
 import argparse
@@ -19,8 +20,8 @@ from dq4dt.analysis import (breakpoint_table, compute_elasticity,  # noqa: E402
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sweep", default="results/sweep_results_v3.csv")
-    ap.add_argument("--out", default="results/recomputed")
+    ap.add_argument("--sweep", default="legacy/v1.0.0/results/sweep_results_v3.csv")
+    ap.add_argument("--out", default="legacy/v1.0.0/results/recomputed")
     ap.add_argument("--boot", type=int, default=500)
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)

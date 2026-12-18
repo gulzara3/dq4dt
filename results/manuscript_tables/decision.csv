@@ -1,0 +1,4 @@
+Policy,Missed,FalseAlarm,Cost
+Point estimate,.086 / .230,.017 / .105,.208 / .599
+"Lower bound, variance scaling",.004 / .086,.280 / .359,.224 / .472
+"Lower bound, split conformal",.007 / .102,.209 / .299,.176 / .460

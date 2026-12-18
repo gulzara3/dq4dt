@@ -1,5 +1,7 @@
 # Methodology
 
+> This page describes release 1.0.0 and the first submission. The revised definitions are in the paper and in `ANALYSIS_PLAN.md`.
+
 This page states the definitions the code implements. Section numbers refer to the paper.
 
 ## Problem setup

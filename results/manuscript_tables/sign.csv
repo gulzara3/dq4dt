@@ -1,0 +1,5 @@
+Set,n,Dir,CI,p1,p2
+Discovery (FD001),6,6,3,0.016,0.031
+Held-out (FD004),6,5,4,0.109,0.219
+"Held-out, planned (FD002, FD003)",12,10,9,0.019,0.039
+External (N-CMAPSS DS02),6,3,2,0.656,1.000

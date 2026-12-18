@@ -1,0 +1,10 @@
+,FD001,FD002,FD003,FD004,N-DS02
+Noise,none (Q),none (Q),"0.149 [0.107, 0.256]",none (Q),none (S)
+Offset only,"0.159 [0.106, 0.219]",none (Q),none (Q),none (Q),none (S)
+Bias (offset + noise),"0.136 [0.100, 0.195]",none (Q),none (Q),none (Q),none (S)
+"Missing, MCAR","0.510 [0.415, 0.625]","0.434 [0.383, 0.544]",none (Q),none (Q),none (QS)
+"Missing, MAR","0.452 [0.388, 0.546]",none (QS),none (Q),none (Q),"0.284 [0.256, 0.308]"
+"Missing, MNAR","0.372 [0.361, 0.387]","0.365 [0.356, 0.383]","0.390 [0.381, 0.403]","0.392 [0.386, 0.403]","0.302 [0.286, 0.310]"
+Timeliness,none (LQSE),none (LQSE),none (LQSE),none (LQSE),none (LQSE)
+Consistency,"0.066 [0.041, 0.095]","0.105 [0.064, 0.134]",none (SE),"0.112 [0.068, 0.137]",none (S)
+Drift,"0.221 [0.165, 0.278]",none (LS),none (S),none (S),none (S)

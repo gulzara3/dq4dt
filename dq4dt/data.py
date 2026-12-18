@@ -104,6 +104,9 @@ def load_raw(subset: str, cmapss_dir: str):
         if df.shape[1] != 26:
             raise ValueError(f"{path}: expected 26 columns, got {df.shape[1]}")
         df.columns = COLS
+        # Sensors and operating settings are cast to float on load. Some columns hold whole numbers
+        # and are read as integers, and recent pandas versions refuse to write scaled floats into them.
+        df[OP_COLS + SENSOR_COLS] = df[OP_COLS + SENSOR_COLS].astype("float64")
         return df
 
     train, test = _read("train"), _read("test")
@@ -142,7 +145,18 @@ def fit_scalers(train: pd.DataFrame, multi_regime: bool, n_regimes: int, seed: i
     return None, {0: StandardScaler().fit(train[SENSOR_COLS])}
 
 
-def apply_scalers(df: pd.DataFrame, km, scalers) -> pd.DataFrame:
+def fit_op_bounds(train: pd.DataFrame) -> Dict:
+    """Minimum and maximum of each operating setting on TRAINING data only."""
+    return {col: (float(train[col].min()), float(train[col].max())) for col in OP_COLS}
+
+
+def apply_scalers(df: pd.DataFrame, km, scalers, op_bounds: Dict = None) -> pd.DataFrame:
+    """Standardise sensors per regime and scale operating settings to [0, 1].
+
+    op_bounds holds the training bounds of the operating settings (see fit_op_bounds). Release 1.0.0
+    scaled each file with its own bounds, so the test file used test bounds. Pass op_bounds to use
+    training bounds for every partition, as the revised paper does.
+    """
     df = df.copy()
     if km is not None:
         labels = km.predict(df[OP_COLS])
@@ -153,7 +167,7 @@ def apply_scalers(df: pd.DataFrame, km, scalers) -> pd.DataFrame:
     else:
         df[SENSOR_COLS] = scalers[0].transform(df[SENSOR_COLS])
     for col in OP_COLS:
-        lo, hi = df[col].min(), df[col].max()
+        lo, hi = op_bounds[col] if op_bounds is not None else (df[col].min(), df[col].max())
         df[col] = (df[col] - lo) / (hi - lo + 1e-8)
     return df
 
@@ -188,8 +202,9 @@ def build_subset(subset: str, cmapss_dir: str, window: int = 30, stride: int = 1
     train_raw = add_train_rul(train_raw, rul_cap)
     test_raw = add_test_rul(test_raw, rul_test, rul_cap)
     km, scalers = fit_scalers(train_raw, multi, n_regimes, seed)
-    train_s = apply_scalers(train_raw, km, scalers)
-    test_s = apply_scalers(test_raw, km, scalers)
+    op_bounds = fit_op_bounds(train_raw)
+    train_s = apply_scalers(train_raw, km, scalers, op_bounds)
+    test_s = apply_scalers(test_raw, km, scalers, op_bounds)
 
     units = train_s["unit"].unique()
     rng = np.random.default_rng(seed)

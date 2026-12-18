@@ -1,6 +1,8 @@
 # Results summary
 
-All numbers below come from the CSVs in `results/`. See the paper for interpretation.
+> This page describes release 1.0.0 and the first submission. The results of the revised paper are in `results/` at the repository root.
+
+All numbers below come from the CSVs in `legacy/v1.0.0/results/`. See the paper for interpretation.
 
 ## Clean baselines (seed 42, after sigma calibration)
 
