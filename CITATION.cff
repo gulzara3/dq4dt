@@ -1,8 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this software or benchmark, please cite it as below."
 title: "Data-Quality Elasticity: Benchmarking and Monitoring Digital-Twin Reliability Under Sensing Degradation"
-version: 2.0.0
+type: software
+abstract: "Code, result tables and figures for the paper of the same title. DQ4DT measures how sensor data quality affects the reliability of learning-based prognostic surrogates used in digital twins. Releases 2.0.0 and 2.0.1 accompany the first revision of the manuscript and hold the same results. They contain the revision notebook, the analysis plan, and every table and figure of the revised paper. The material of the first submission is kept in legacy/v1.0.0."
+version: 2.0.1
 date-released: 2026-12-18
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25380941
+    description: "Concept DOI that covers all versions"
 license: MIT
 repository-code: "https://github.com/gulzara3/dq4dt"
 authors:

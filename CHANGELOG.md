@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.1 (2026-12-18)
+
+Documentation release. No code path, result table or figure of release 2.0.0 is changed.
+
+- `README.md`: Zenodo DOI added, test count corrected to 43, and a note on which operators the package module
+  `dq4dt/injectors.py` holds.
+- `CITATION.cff`: description and concept DOI added.
+- `ANALYSIS_PLAN.md`: the commit identifiers quoted in Amendment 2 are updated. The history of the repository
+  was rewritten on 18 December 2026. This replaced the author e-mail addresses and changed every commit
+  identifier. Author dates, commit subjects and file contents are unchanged.
+- `results/README.md`: notes on the set labels of `T_R9b_signature_sign_tests` and on the commit recorded in
+  `summary.json`.
+
 ## 2.0.0 (2026-12-18)
 
 Release that accompanies the first revision of the manuscript (TR-2026-1676.R1).

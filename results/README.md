@@ -24,4 +24,14 @@ configuration of the run, the commit of the code, the N-CMAPSS file and its SHA-
 | Section III-B, operating-setting scaling | T_R18_operating_setting_scaling |
 | Section IV-B, reconciliation of the submitted Tables IV and V | T_R19_released_vs_revised |
 
+## Notes on labels and identifiers
+
+- The set labels "pre-registered" in `tables/T_R9b_signature_sign_tests` and in `summary.json` are the labels
+  that the notebook wrote at run time. They mark the tests whose predictions were fixed in `ANALYSIS_PLAN.md`.
+  As Amendment 2 of that plan explains, the plan has no independent time stamp, and the paper describes these
+  tests as a held-out confirmation.
+- `summary.json` records the commit of the code that the notebook cloned as 30a83a3. The history of the
+  repository was rewritten on 18 December 2026, which changed every commit identifier. That commit is now
+  74b9d22, with the tag `v1.0.0`. Its files are unchanged.
+
 The results of release 1.0.0 and the first submission are in `legacy/v1.0.0/results/`.

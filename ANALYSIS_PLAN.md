@@ -12,7 +12,7 @@ decision rules used in the revision. The commit that adds this file is the time 
 Seen before this plan was written:
 
 - FD001 and FD004 results of the submitted paper (three architectures, five seeds, eight
-  dimensions, five severities). These are in `results/` at commit 30a83a3.
+  dimensions, five severities). These are in `results/` at commit 30a83a3 (tag `v1.0.0`; see the note on commit identifiers in Amendment 2).
 - The reviewers' reports dated 6 December 2026.
 
 Not seen before this plan was written:
@@ -189,14 +189,20 @@ the outcome of each prediction. No prediction, estimator or decision rule was ch
 
 **Status of this plan.** The plan was written before the first run of the revision notebook, and
 Amendment 1 was written before N-CMAPSS was opened. The file was first added to the public
-repository on 17 December 2026 as `docs/analysis_plan_TR-2026-1676.md` (commit 6a1088a), on the
-same day as the runs, and Amendment 1 was added later that day (commit d8a7ecc). Commit dates are
+repository on 17 December 2026 as `docs/analysis_plan_TR-2026-1676.md` (commit 2768ffc), on the
+same day as the runs, and Amendment 1 was added later that day (commit fabfc41). Commit dates are
 set by the author's machine, and these commits do not establish that the plan preceded the runs.
 The plan therefore has no independent time stamp. For that reason the paper does not call the
 tests on FD002, FD003 and N-CMAPSS DS02 pre-registered. It describes them as a held-out
 confirmation with predictions fixed in this plan. The word "pre-registered" in Sections 1 and 3
 above must be read in that sense, and the sentence in the header that the commit is the time stamp
 no longer applies. The file was moved to `ANALYSIS_PLAN.md` in release 2.0.0.
+
+**Commit identifiers.** On 18 December 2026 the history of the repository was rewritten. This replaced
+the author e-mail addresses and changed every commit identifier. It left the author dates, the commit
+subjects and the file contents as they were. The two commits named above were 6a1088a and d8a7ecc before that change,
+and release 2.0.0 quotes those earlier identifiers. The commit of release 1.0.0, quoted as 30a83a3 in
+Section 1 and in `results/summary.json`, is now 74b9d22 and carries the tag `v1.0.0`.
 
 **Deviations.**
 

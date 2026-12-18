@@ -1,5 +1,7 @@
 # Data-Quality Elasticity: Benchmarking and Monitoring Digital-Twin Reliability Under Sensing Degradation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25380941.svg)](https://doi.org/10.5281/zenodo.25380941)
+
 A benchmark and metric framework for measuring how sensor data quality affects the reliability of digital-twin prognostic models.
 
 DQ4DT treats data quality as a measurable design parameter rather than a precondition. It injects controlled degradation along eight quality dimensions into sensor windows, measures a four-component fidelity vector (RMSE, PHM08 score, calibration error, interval coverage), and reports the **data-quality elasticity**: the rate at which fidelity falls as quality falls. The framework also locates collapse points, compares architectures, follows the effect through to maintenance decisions and provides an online monitor.
@@ -10,13 +12,13 @@ This repository contains the full pipeline, the results reported in the paper, a
 
 ## What is in the paper
 
-The numbers below are those of the revised manuscript (TR-2026-1676.R1) and of release 2.0.0. The study covers the four NASA C-MAPSS subsets and N-CMAPSS DS02, three surrogate architectures (LSTM, transformer, monotonicity-regularised TCN), eight seeds and 120 trained models. Nine operators are applied on grids of 9 to 29 severity levels.
+The numbers below are those of the revised manuscript (TR-2026-1676.R1) and of releases 2.0.0 and 2.0.1, which hold the same results. The study covers the four NASA C-MAPSS subsets and N-CMAPSS DS02, three surrogate architectures (LSTM, transformer, monotonicity-regularised TCN), eight seeds and 120 trained models. Nine operators are applied on grids of 9 to 29 severity levels.
 
 | Finding | Result |
 |---|---|
 | Collapse under informative missingness with forward filling | RMSE collapses at a missing fraction of 0.37 to 0.39 on the four C-MAPSS subsets and at 0.30 on N-CMAPSS DS02 |
 | Nature of that collapse point | it belongs to the operator and the imputer, and mask-aware training largely removes it |
-| Other dimensions | no other dimension has a collapse point that transfers across datasets |
+| Other dimensions | no other dimension has a collapse point on every dataset; consistency comes closest, on three of the four C-MAPSS subsets |
 | Informative (MNAR) against random (MCAR) missingness | MNAR is more damaging in all 15 architecture and dataset pairs |
 | Offset against zero-mean noise | an offset dominates in 8 of 15 pairs, and a first-order identity based on the input gradient predicts the measured ratio |
 | Order of operations | on multi-regime data, sensor-level injection raises the elasticity of missing and late data several times over |
@@ -44,7 +46,7 @@ given in the README of each folder.
 
 ## Release 1.0.0 material
 
-The results, figures, notebook and documentation pages of release 1.0.0 are kept in `legacy/v1.0.0/`. That run used FD001 and FD004, five seeds and six severity levels (1,440 evaluation cells), and it matched the first submission. The tag `v1.0.0` marks the repository exactly as it was then. The package in `dq4dt/` serves both releases. The revision notebook uses its data pipeline, models and training loop and adds the new operators and analyses on top.
+The results, figures, notebook and documentation pages of release 1.0.0 are kept in `legacy/v1.0.0/`. That run used FD001 and FD004, five seeds and six severity levels (1,440 evaluation cells), and it matched the first submission. The tag `v1.0.0` marks the repository exactly as it was then. The package in `dq4dt/` serves both releases. The revision notebook uses its data pipeline, models and training loop and adds the new operators and analyses on top. The module `dq4dt/injectors.py` keeps the operators of release 1.0.0 unchanged, including a consistency operator that draws one channel subset per call. The operators used in the paper are defined in the revision notebook, where the consistency operator draws the affected channels for each window.
 
 ## Repository layout
 
@@ -77,7 +79,7 @@ git clone https://github.com/gulzara3/dq4dt.git
 cd dq4dt
 pip install -r requirements.txt
 pip install -e .
-python -m pytest tests/        # 41 tests, about a minute on CPU
+python -m pytest tests/        # 43 tests, about a minute on CPU
 ```
 
 ### Use the operators and metrics without any data
@@ -140,7 +142,7 @@ C-MAPSS is public domain (NASA Prognostics Center of Excellence). The loader tri
 
 ## Citation
 
-If you use this code or the benchmark, please cite the paper (see `CITATION.cff`). Each release is archived on Zenodo, and the DOI of release 2.0.0 is listed on the release page.
+If you use this code or the benchmark, please cite the paper (see `CITATION.cff`). Each release is archived on Zenodo. The DOI https://doi.org/10.5281/zenodo.25380941 covers all versions and leads to the latest one. The paper cites the DOI of the exact release it used, which is listed on that Zenodo page.
 
 ## Acknowledgements
 
