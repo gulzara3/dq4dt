@@ -7,6 +7,10 @@ Author: Gulzar Alam, Ulster University
 Purpose of this file: to fix, before any new data are looked at, the hypotheses, estimators and
 decision rules used in the revision. The commit that adds this file is the time stamp.
 
+**Before you run it.** Commit `docs/analysis_plan_TR-2026-1676.md` to the repository first.
+That dated commit is the time-stamped record for the FD002 and FD003 confirmation tests
+(Reviewer 3, M4).
+
 ## 1. What has and has not been seen
 
 Seen before this plan was written:
